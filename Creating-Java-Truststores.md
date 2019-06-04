@@ -15,7 +15,7 @@ The alternate file will always be read unless the `javax.net.ssl.trustStore` fla
 
 For our example, we will be following this recommendation by copying the default cacerts file into the new `jssecacerts` file.
 ```
-$ cp $JAVA_HOME/jre/lib/security/cacerts \ $JAVA_HOME/jre/lib/security/jssecacerts
+$ cp $JAVA_HOME/jre/lib/security/cacerts $JAVA_HOME/jre/lib/security/jssecacerts
 ```
 If you use a copy of the `cacerts` file, remember the default keystore password is changeit.
 
@@ -25,7 +25,7 @@ NOTE: Test the trust relationship before you import any intermediary CA certific
 Trust should be derived from the root CA only. Import intermediary CA certificates only if necessary.
 ```
 ```
-$ keytool -importcert -file myCA-root.cer -alias myCA \ -keystore /usr/java/default/jre/lib/security/jssecacerts \ -storepass changeit
+$ keytool -importcert -file myCA-root.cer -alias myCA -keystore /usr/java/default/jre/lib/security/jssecacerts -storepass changeit
 ```
 When you give this command, you will be prompted to confirm that you trust the certificate. Be sure to verify that the certificate is genuine before importing it.
 ```
@@ -39,13 +39,13 @@ Our example certificate chain consists of a root certificate and a single interm
 
 1. Import the root certificate and create the truststore:
 ```
-$ keytool -importcert -keystore my.truststore -alias myCA-root \ -storepass trustchangeme -file myCA-root.cer
+$ keytool -importcert -keystore my.truststore -alias myCA-root -storepass trustchangeme -file myCA-root.cer
 ```
 You will be prompted to confirm that the root certificate is trustworthy. Be sure to verify that the certificate is genuine before you import it.
 
 2. Import the intermediate certificate into the truststore created in Step 1:
 ```
-$ keytool -importcert -keystore my.truststore \ -alias myCA-intermediate -storepass trustchangeme \ -file myCA-intermediate.cer
+$ keytool -importcert -keystore my.truststore -alias myCA-intermediate -storepass trustchangeme -file myCA-intermediate.cer
 ```
 
 ### Example 3: Creating a Custom Truststore Containing Self-Signed Test Certificates
@@ -57,11 +57,11 @@ This example is particularly relevant when setting up a test cluster. We assume 
 We assume that the test certificates reside in keystores named `node1.keystore … node100.keystore`, which were created following the steps described in Creating Self-Signed Test Certificates.
 1. Export the test certificate for `node1.example.com`:
 ```
-$ keytool -exportcert -keystore node1.keystore -alias node1 \ -storepass changeme -file node1.cer
+$ keytool -exportcert -keystore node1.keystore -alias node1 -storepass changeme -file node1.cer
 ```
 2. Import the test certificate into the truststore:
 ```
-keytool -importcert -keystore my.truststore -alias node1 \ -storepass trustchangeme -file node1.cer -noprompt
+keytool -importcert -keystore my.truststore -alias node1 -storepass trustchangeme -file node1.cer -noprompt
 ```
 Here we specify the `-noprompt` option to suppress the prompt asking you to confirm that the certificate is trustworthy. Since you created the certificate yourself, this confirmation is unnecessary.
 3. Repeat Steps 1 and 2 for `node2.keystore … node100.keystore`.
